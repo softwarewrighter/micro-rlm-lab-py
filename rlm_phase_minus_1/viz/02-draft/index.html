@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 2: Draft</title>
+    <style>
+        :root {
+            --bg: #1a1a2e;
+            --card: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #eee;
+            --muted: #888;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --current: #8b5cf6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: var(--current); margin-bottom: 0.5rem; font-size: 2.5rem; }
+        h2 { color: var(--success); margin: 2rem 0 1rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; }
+        h3 { color: var(--warning); margin: 1.5rem 0 0.5rem; }
+        .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+        .card.highlight { border-left-color: var(--highlight); }
+        .card.success { border-left-color: var(--success); }
+        .card.current { border-left-color: var(--current); }
+        .card.warning { border-left-color: var(--warning); }
+        code {
+            background: var(--accent);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+        pre {
+            background: var(--accent);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        pre code { background: none; padding: 0; }
+        ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+        li { margin: 0.3rem 0; }
+        .dag {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+        .dag .node {
+            background: var(--muted);
+            color: var(--bg);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            opacity: 0.5;
+        }
+        .dag .node.active {
+            background: var(--current);
+            opacity: 1;
+        }
+        .dag .node.done {
+            background: var(--success);
+            opacity: 1;
+        }
+        .dag .arrow { color: var(--muted); font-size: 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .nav { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+        .nav a {
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .nav a:hover { background: var(--highlight); }
+        .status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+        .status.pass { background: var(--success); color: var(--bg); }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--accent); }
+        th { color: var(--warning); }
+        .artifact {
+            background: var(--bg);
+            border: 2px dashed var(--warning);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: monospace;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Step 2: Draft <span class="status pass">PASS</span></h1>
+        <p class="subtitle">Task ID: t_draft | Kind: draft | Duration: 0ms | Attempt: 1</p>
+
+        <div class="dag">
+            <span class="node done">plan</span>
+            <span class="arrow">-></span>
+            <span class="node active">draft</span>
+            <span class="arrow">-></span>
+            <span class="node">verify</span>
+            <span class="arrow">-></span>
+            <span class="node">repair</span>
+            <span class="arrow">-></span>
+            <span class="node">verify2</span>
+            <span class="arrow">-></span>
+            <span class="node">bundle</span>
+        </div>
+
+        <h2>Purpose</h2>
+        <div class="card current">
+            <p>The <strong>Draft</strong> step produces the actual content artifact. This is where the "worker" LLM
+            generates output based on the plan. In this demo, it creates a haiku.</p>
+        </div>
+
+        <h2>Goal</h2>
+        <div class="card">
+            <ul>
+                <li>Generate content matching the item type (haiku, summary, filenames)</li>
+                <li>Write the output to the artifacts directory</li>
+                <li>Use only the allowed tool: <code>fs_write</code></li>
+            </ul>
+        </div>
+
+        <h2>Tool Allowlist</h2>
+        <div class="card warning">
+            <p><strong>Tools: ["fs_write"]</strong></p>
+            <p>The draft task can ONLY write files. It cannot:</p>
+            <ul>
+                <li>Read existing files</li>
+                <li>Make network requests</li>
+                <li>Execute arbitrary commands</li>
+                <li>Access any other tools</li>
+            </ul>
+            <p>This is <strong>least privilege</strong> in action.</p>
+        </div>
+
+        <h2>Output (Intentionally Wrong!)</h2>
+        <div class="card highlight">
+            <h3>First Draft Artifact</h3>
+            <p><em>File: artifacts/draft.txt</em></p>
+            <div class="artifact">Tiny bots in a loop
+Tools in a small toolbelt
+Checks catch what slips through
+Again</div>
+            <p><strong>Problem:</strong> This has <strong>4 lines</strong>, but a haiku requires exactly <strong>3 lines</strong>.</p>
+            <p>This failure is <em>intentional</em> to demonstrate the verification and repair cycle!</p>
+        </div>
+
+        <h2>Why Intentional Failure?</h2>
+        <div class="card">
+            <p>The demo is designed to show the full RLM cycle:</p>
+            <ol>
+                <li><strong>Draft</strong> - Worker produces output (possibly wrong)</li>
+                <li><strong>Verify</strong> - Gates catch the error</li>
+                <li><strong>Incident</strong> - Failure is recorded</li>
+                <li><strong>Repair</strong> - Corrective action taken</li>
+                <li><strong>Re-verify</strong> - Confirm fix worked</li>
+            </ol>
+            <p>If draft always succeeded, we wouldn't see the error handling in action!</p>
+        </div>
+
+        <h2>Code</h2>
+        <div class="card">
+            <pre><code>def llm_draft(item: Dict[str, Any], attempt: int) -> str:
+    t = item["type"]
+    if t == "haiku":
+        # attempt 1: violate 3-line constraint (4 lines)
+        if attempt == 1:
+            return "Tiny bots in a loop\n" \
+                   "Tools in a small toolbelt\n" \
+                   "Checks catch what slips through\n" \
+                   "Again\n"  # <-- Extra line!
+        # attempt 2+: correct to 3 lines
+        return "Tiny bots in a loop\n" \
+               "Tools trimmed to what we need\n" \
+               "Checks keep us honest\n"</code></pre>
+        </div>
+
+        <h2>Key Principles</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Single Tool</h3>
+                <p>Only <code>fs_write</code> - cannot do anything else</p>
+            </div>
+            <div class="card">
+                <h3>Artifact-Based</h3>
+                <p>Output is a file, not just return value</p>
+            </div>
+            <div class="card">
+                <h3>Traceable</h3>
+                <p>Artifact path recorded in outputs</p>
+            </div>
+        </div>
+
+        <h2>Result Summary</h2>
+        <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>Status</td><td><span class="status pass">PASS</span> (task succeeded, but content is wrong)</td></tr>
+            <tr><td>Duration</td><td>0 ms</td></tr>
+            <tr><td>Tools Used</td><td>fs_write</td></tr>
+            <tr><td>Artifact</td><td>artifacts/draft.txt</td></tr>
+            <tr><td>Lines Produced</td><td>4 (should be 3)</td></tr>
+        </table>
+
+        <h2>Navigate</h2>
+        <div class="nav">
+            <a href="../01-plan/index.html"><- 01: Plan</a>
+            <a href="../03-verify/index.html">03: Verify -></a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 1: Plan</title>
+    <style>
+        :root {
+            --bg: #1a1a2e;
+            --card: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #eee;
+            --muted: #888;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --current: #8b5cf6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: var(--current); margin-bottom: 0.5rem; font-size: 2.5rem; }
+        h2 { color: var(--success); margin: 2rem 0 1rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; }
+        h3 { color: var(--warning); margin: 1.5rem 0 0.5rem; }
+        .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+        .card.highlight { border-left-color: var(--highlight); }
+        .card.success { border-left-color: var(--success); }
+        .card.current { border-left-color: var(--current); }
+        code {
+            background: var(--accent);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+        pre {
+            background: var(--accent);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        pre code { background: none; padding: 0; }
+        ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+        li { margin: 0.3rem 0; }
+        .dag {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+        .dag .node {
+            background: var(--muted);
+            color: var(--bg);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            opacity: 0.5;
+        }
+        .dag .node.active {
+            background: var(--current);
+            opacity: 1;
+        }
+        .dag .node.done {
+            background: var(--success);
+            opacity: 1;
+        }
+        .dag .arrow { color: var(--muted); font-size: 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .nav { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+        .nav a {
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .nav a:hover { background: var(--highlight); }
+        .status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+        .status.pass { background: var(--success); color: var(--bg); }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--accent); }
+        th { color: var(--warning); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Step 1: Plan <span class="status pass">PASS</span></h1>
+        <p class="subtitle">Task ID: t_plan | Kind: plan | Duration: 0ms</p>
+
+        <div class="dag">
+            <span class="node active">plan</span>
+            <span class="arrow">-></span>
+            <span class="node">draft</span>
+            <span class="arrow">-></span>
+            <span class="node">verify</span>
+            <span class="arrow">-></span>
+            <span class="node">repair</span>
+            <span class="arrow">-></span>
+            <span class="node">verify2</span>
+            <span class="arrow">-></span>
+            <span class="node">bundle</span>
+        </div>
+
+        <h2>Purpose</h2>
+        <div class="card current">
+            <p>The <strong>Plan</strong> step converts a high-level backlog item into a structured plan payload.
+            This is where the "recursive" nature begins - breaking down a goal into actionable pieces.</p>
+        </div>
+
+        <h2>Goal</h2>
+        <div class="card">
+            <ul>
+                <li>Parse the backlog item</li>
+                <li>Extract title, type, and constraints</li>
+                <li>Produce a plan object that downstream tasks can consume</li>
+                <li><strong>No tools allowed</strong> - planning is pure reasoning</li>
+            </ul>
+        </div>
+
+        <h2>Input</h2>
+        <div class="card">
+            <h3>Backlog Item</h3>
+            <pre><code>{
+  "id": "b1",
+  "title": "Create a haiku about toolbelts and verification",
+  "type": "haiku",
+  "constraints": {
+    "lines": 3
+  },
+  "inputs": {}
+}</code></pre>
+        </div>
+
+        <h2>Tool Allowlist</h2>
+        <div class="card highlight">
+            <p><strong>Tools: []</strong> (empty - no tools allowed)</p>
+            <p>This enforces the principle that planning should be <em>pure reasoning</em> without side effects.
+            The planner cannot write files, call APIs, or modify state.</p>
+        </div>
+
+        <h2>Output</h2>
+        <div class="card success">
+            <h3>Plan Payload</h3>
+            <pre><code>{
+  "title": "Create a haiku about toolbelts and verification",
+  "type": "haiku",
+  "constraints": {
+    "lines": 3
+  }
+}</code></pre>
+        </div>
+
+        <h2>Code</h2>
+        <div class="card">
+            <pre><code>def llm_plan(item: Dict[str, Any]) -> Dict[str, Any]:
+    """Returns a tiny plan payload. (No tools allowed.)"""
+    return {
+        "title": item.get("title", "Untitled"),
+        "type": item["type"],
+        "constraints": item.get("constraints", {}),
+    }</code></pre>
+            <p><em>In Phase 0+, this would be an actual LLM call that reasons about the task.</em></p>
+        </div>
+
+        <h2>Key Principles</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Least Privilege</h3>
+                <p>Planner has zero tools. It cannot cause side effects.</p>
+            </div>
+            <div class="card">
+                <h3>Minimal Context</h3>
+                <p>Only receives the backlog item - nothing else.</p>
+            </div>
+            <div class="card">
+                <h3>Clear Contract</h3>
+                <p>Input: backlog item. Output: plan object.</p>
+            </div>
+        </div>
+
+        <h2>Result Summary</h2>
+        <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>Status</td><td><span class="status pass">PASS</span></td></tr>
+            <tr><td>Duration</td><td>0 ms</td></tr>
+            <tr><td>Tools Used</td><td>None (as expected)</td></tr>
+            <tr><td>Gates</td><td>None (no verification at this step)</td></tr>
+        </table>
+
+        <h2>Navigate</h2>
+        <div class="nav">
+            <a href="../00-overview/index.html"><- Overview</a>
+            <a href="../02-draft/index.html">02: Draft -></a>
+        </div>
+    </div>
+</body>
+</html>

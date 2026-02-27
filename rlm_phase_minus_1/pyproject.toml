@@ -1,0 +1,9 @@
+[project]
+name = "rlm-phase-minus-1"
+version = "0.1.0"
+description = "Phase -1 tiny RLM orchestrator demo"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+# keeping empty deps on purpose

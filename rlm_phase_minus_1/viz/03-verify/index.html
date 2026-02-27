@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 3: Verify (FAIL)</title>
+    <style>
+        :root {
+            --bg: #1a1a2e;
+            --card: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #eee;
+            --muted: #888;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --current: #8b5cf6;
+            --fail: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: var(--fail); margin-bottom: 0.5rem; font-size: 2.5rem; }
+        h2 { color: var(--success); margin: 2rem 0 1rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; }
+        h3 { color: var(--warning); margin: 1.5rem 0 0.5rem; }
+        .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+        .card.highlight { border-left-color: var(--highlight); }
+        .card.success { border-left-color: var(--success); }
+        .card.fail { border-left-color: var(--fail); }
+        .card.warning { border-left-color: var(--warning); }
+        code {
+            background: var(--accent);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+        pre {
+            background: var(--accent);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        pre code { background: none; padding: 0; }
+        ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+        li { margin: 0.3rem 0; }
+        .dag {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+        .dag .node {
+            background: var(--muted);
+            color: var(--bg);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            opacity: 0.5;
+        }
+        .dag .node.active {
+            background: var(--fail);
+            opacity: 1;
+        }
+        .dag .node.done {
+            background: var(--success);
+            opacity: 1;
+        }
+        .dag .arrow { color: var(--muted); font-size: 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .nav { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+        .nav a {
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .nav a:hover { background: var(--highlight); }
+        .status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+        .status.pass { background: var(--success); color: var(--bg); }
+        .status.fail { background: var(--fail); color: white; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--accent); }
+        th { color: var(--warning); }
+        .gate-result {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 8px;
+            margin: 0.5rem 0;
+        }
+        .gate-result.fail { border: 2px solid var(--fail); }
+        .gate-result .icon { font-size: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Step 3: Verify <span class="status fail">FAIL</span></h1>
+        <p class="subtitle">Task ID: t_verify | Kind: verify | Duration: 0ms</p>
+
+        <div class="dag">
+            <span class="node done">plan</span>
+            <span class="arrow">-></span>
+            <span class="node done">draft</span>
+            <span class="arrow">-></span>
+            <span class="node active">verify</span>
+            <span class="arrow">-></span>
+            <span class="node">repair</span>
+            <span class="arrow">-></span>
+            <span class="node">verify2</span>
+            <span class="arrow">-></span>
+            <span class="node">bundle</span>
+        </div>
+
+        <h2>Purpose</h2>
+        <div class="card fail">
+            <p>The <strong>Verify</strong> step runs deterministic gates against the draft output.
+            This is where we catch errors <em>before</em> they propagate downstream.</p>
+            <p><strong>This step FAILED</strong> - which is exactly what we wanted to demonstrate!</p>
+        </div>
+
+        <h2>Goal</h2>
+        <div class="card">
+            <ul>
+                <li>Read the draft artifact</li>
+                <li>Apply verification gates based on item type</li>
+                <li>Report pass/fail for each gate</li>
+                <li>Trigger repair if any gate fails</li>
+            </ul>
+        </div>
+
+        <h2>Tool Allowlist</h2>
+        <div class="card">
+            <p><strong>Tools: []</strong> (empty - verification is pure checking)</p>
+            <p>The verifier reads from context (draft path passed in), but cannot write or modify anything.
+            This ensures verification is side-effect free.</p>
+        </div>
+
+        <h2>Gate Result</h2>
+        <div class="card fail">
+            <div class="gate-result fail">
+                <span class="icon">X</span>
+                <div>
+                    <h3>haiku_lines</h3>
+                    <table>
+                        <tr><th>Expected</th><td>exactly 3 non-empty lines</td></tr>
+                        <tr><th>Observed</th><td>4 line(s)</td></tr>
+                        <tr><th>Result</th><td><span class="status fail">FAIL</span></td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <h2>Incident Created</h2>
+        <div class="card highlight">
+            <h3>Incident Record</h3>
+            <pre><code>{
+  "task_id": "t_verify",
+  "gate": "haiku_lines",
+  "expected": "exactly 3 non-empty lines",
+  "observed": "4 line(s)",
+  "suggested_fix": "Add/adjust repair logic or tighten prompts/tools for this task."
+}</code></pre>
+            <p>This incident is stored in <code>incidents.json</code> for future analysis and prevention.</p>
+        </div>
+
+        <h2>Verification Code</h2>
+        <div class="card">
+            <pre><code>def verify_item(item: Dict[str, Any], draft: str) -> List[GateResult]:
+    t = item["type"]
+    gates: List[GateResult] = []
+
+    if t == "haiku":
+        lines = [ln for ln in draft.splitlines() if ln.strip() != ""]
+        ok = (len(lines) == 3)
+        gates.append(GateResult(
+            ok=ok,
+            gate="haiku_lines",
+            expected="exactly 3 non-empty lines",
+            observed=f"{len(lines)} line(s)"
+        ))
+    # ... other types ...
+    return gates</code></pre>
+        </div>
+
+        <h2>Why This Matters</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Catch Early</h3>
+                <p>Errors detected before downstream processing</p>
+            </div>
+            <div class="card">
+                <h3>Deterministic</h3>
+                <p>Same input always produces same result</p>
+            </div>
+            <div class="card">
+                <h3>Traceable</h3>
+                <p>Every failure becomes an incident record</p>
+            </div>
+            <div class="card">
+                <h3>Recoverable</h3>
+                <p>Failure triggers repair, not crash</p>
+            </div>
+        </div>
+
+        <h2>What Happens Next</h2>
+        <div class="card warning">
+            <p>Because this verification <strong>failed</strong>, the orchestrator:</p>
+            <ol>
+                <li>Sets <code>ctx["needs_repair"] = True</code></li>
+                <li>Passes the failures to the repair step</li>
+                <li>Increments the attempt counter</li>
+                <li>Continues to the repair task</li>
+            </ol>
+        </div>
+
+        <h2>Navigate</h2>
+        <div class="nav">
+            <a href="../02-draft/index.html"><- 02: Draft</a>
+            <a href="../04-repair/index.html">04: Repair -></a>
+        </div>
+    </div>
+</body>
+</html>

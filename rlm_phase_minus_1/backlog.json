@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id": "b1",
+      "title": "Create a haiku about toolbelts and verification",
+      "type": "haiku",
+      "constraints": {
+        "lines": 3
+      },
+      "inputs": {}
+    },
+    {
+      "id": "b2",
+      "title": "Summarize a paragraph in <= 50 words",
+      "type": "summary",
+      "constraints": {
+        "max_words": 50
+      },
+      "inputs": {
+        "text": "Recursive orchestration works best when each step has a narrow goal, limited tools, and a clear verifier. Small, typed outputs plus deterministic checks prevent repeated mistakes and make the system maintainable."
+      }
+    },
+    {
+      "id": "b3",
+      "title": "Generate three safe unique filenames",
+      "type": "filenames",
+      "constraints": {},
+      "inputs": {}
+    }
+  ]
+}
