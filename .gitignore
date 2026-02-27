@@ -10,6 +10,11 @@ venv/
 rlm_phase_minus_1/runs/
 rlm_phase_minus_1/.backlog_state.json
 
+# Animation generated files
+rlm_phase_minus_1/animate/frames/
+rlm_phase_minus_1/animate/output/
+rlm_phase_minus_1/animate/*.mp4
+
 # IDE
 .idea/
 .vscode/
