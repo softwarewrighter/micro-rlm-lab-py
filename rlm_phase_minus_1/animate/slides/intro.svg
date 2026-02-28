@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="50%" style="stop-color:#16213e"/>
+      <stop offset="100%" style="stop-color:#0f3460"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e94560"/>
+      <stop offset="100%" style="stop-color:#ff6b6b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- Left column: Purpose -->
+  <g transform="translate(120, 100)">
+    <!-- Section header -->
+    <rect x="0" y="0" width="8" height="60" fill="url(#accentGrad)"/>
+    <text x="30" y="45" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="36" fill="#e94560">
+      THE VISION
+    </text>
+
+    <!-- Purpose text -->
+    <text x="30" y="120" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="26" fill="#ffffff" opacity="0.9">
+      <tspan x="30" dy="0">Build a framework where LLMs delegate</tspan>
+      <tspan x="30" dy="40">tasks to other LLMs, each with:</tspan>
+    </text>
+
+    <!-- Bullet points -->
+    <g transform="translate(30, 220)" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" fill="#ffffff">
+      <circle cx="12" cy="-8" r="6" fill="#4ade80"/>
+      <text x="35" y="0" opacity="0.85">Minimal context</text>
+
+      <circle cx="12" cy="42" r="6" fill="#4ade80"/>
+      <text x="35" y="50" opacity="0.85">Limited tools (least privilege)</text>
+
+      <circle cx="12" cy="92" r="6" fill="#4ade80"/>
+      <text x="35" y="100" opacity="0.85">Clear verification gates</text>
+
+      <circle cx="12" cy="142" r="6" fill="#4ade80"/>
+      <text x="35" y="150" opacity="0.85">Traceable run bundles</text>
+
+      <circle cx="12" cy="192" r="6" fill="#fbbf24"/>
+      <text x="35" y="200" opacity="0.85">Self-healing via repair loops</text>
+    </g>
+  </g>
+
+  <!-- Right column: What You'll See -->
+  <g transform="translate(980, 100)">
+    <!-- Section header -->
+    <rect x="0" y="0" width="8" height="60" fill="#4ade80"/>
+    <text x="30" y="45" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="36" fill="#4ade80">
+      WHAT YOU'LL SEE
+    </text>
+
+    <!-- Description -->
+    <text x="30" y="120" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="26" fill="#ffffff" opacity="0.9">
+      <tspan x="30" dy="0">A DAG executing step by step:</tspan>
+    </text>
+
+    <!-- DAG preview -->
+    <g transform="translate(60, 180)">
+      <!-- Nodes -->
+      <rect x="0" y="0" width="100" height="50" rx="8" fill="#4ade80"/>
+      <text x="50" y="32" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18" fill="#1a1a2e">Plan</text>
+
+      <rect x="140" y="0" width="100" height="50" rx="8" fill="#4ade80"/>
+      <text x="190" y="32" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18" fill="#1a1a2e">Draft</text>
+
+      <rect x="280" y="0" width="100" height="50" rx="8" fill="#ef4444"/>
+      <text x="330" y="32" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18" fill="#ffffff">Verify</text>
+
+      <rect x="420" y="0" width="100" height="50" rx="8" fill="#fbbf24"/>
+      <text x="470" y="32" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18" fill="#1a1a2e">Repair</text>
+
+      <rect x="560" y="0" width="100" height="50" rx="8" fill="#4ade80"/>
+      <text x="610" y="32" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18" fill="#1a1a2e">Verify2</text>
+
+      <rect x="700" y="0" width="100" height="50" rx="8" fill="#4ade80"/>
+      <text x="750" y="32" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18" fill="#1a1a2e">Bundle</text>
+
+      <!-- Arrows -->
+      <path d="M 105 25 L 135 25" stroke="#ffffff" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 245 25 L 275 25" stroke="#ffffff" stroke-width="2" fill="none"/>
+      <path d="M 385 25 L 415 25" stroke="#ffffff" stroke-width="2" fill="none"/>
+      <path d="M 525 25 L 555 25" stroke="#ffffff" stroke-width="2" fill="none"/>
+      <path d="M 665 25 L 695 25" stroke="#ffffff" stroke-width="2" fill="none"/>
+    </g>
+
+    <!-- Legend -->
+    <g transform="translate(30, 300)" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" fill="#ffffff">
+      <rect x="0" y="0" width="24" height="24" rx="4" fill="#4a5568"/>
+      <text x="35" y="18" opacity="0.7">Pending</text>
+
+      <rect x="140" y="0" width="24" height="24" rx="4" fill="#fbbf24"/>
+      <text x="175" y="18" opacity="0.7">Running</text>
+
+      <rect x="280" y="0" width="24" height="24" rx="4" fill="#4ade80"/>
+      <text x="315" y="18" opacity="0.7">Pass</text>
+
+      <rect x="400" y="0" width="24" height="24" rx="4" fill="#ef4444"/>
+      <text x="435" y="18" opacity="0.7">Fail</text>
+    </g>
+
+    <!-- Key moments -->
+    <g transform="translate(30, 380)" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#ffffff">
+      <text x="0" y="0" font-weight="600" opacity="0.9">Key Moments:</text>
+
+      <text x="0" y="45" opacity="0.75">1. Verify fails (haiku has 4 lines, not 3)</text>
+      <text x="0" y="80" opacity="0.75">2. Incident is captured automatically</text>
+      <text x="0" y="115" opacity="0.75">3. Repair fixes the content</text>
+      <text x="0" y="150" opacity="0.75">4. Re-verify passes</text>
+    </g>
+  </g>
+
+  <!-- Bottom: The Takeaway -->
+  <g transform="translate(0, 750)">
+    <rect x="0" y="0" width="1920" height="330" fill="#0f3460" opacity="0.5"/>
+
+    <text x="960" y="80" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="32" fill="#ffffff">
+      THE TAKEAWAY
+    </text>
+
+    <text x="960" y="140" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#ffffff" opacity="0.85">
+      Small, focused tasks + verification gates + automatic repair
+    </text>
+
+    <text x="960" y="190" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#fbbf24">
+      = A system that detects and fixes its own mistakes
+    </text>
+
+    <text x="960" y="260" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="300" font-size="22" fill="#ffffff" opacity="0.5">
+      This is Phase -1: proving the concept works before building the real thing.
+    </text>
+  </g>
+
+  <!-- Page indicator -->
+  <text x="1880" y="50" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="18" fill="#ffffff" opacity="0.3">
+    Introduction
+  </text>
+</svg>

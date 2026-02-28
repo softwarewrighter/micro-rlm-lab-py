@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="50%" style="stop-color:#16213e"/>
+      <stop offset="100%" style="stop-color:#0f3460"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e94560"/>
+      <stop offset="100%" style="stop-color:#ff6b6b"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- Decorative grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="270" x2="1920" y2="270"/>
+    <line x1="0" y1="540" x2="1920" y2="540"/>
+    <line x1="0" y1="810" x2="1920" y2="810"/>
+    <line x1="480" y1="0" x2="480" y2="1080"/>
+    <line x1="960" y1="0" x2="960" y2="1080"/>
+    <line x1="1440" y1="0" x2="1440" y2="1080"/>
+  </g>
+
+  <!-- Accent line -->
+  <rect x="760" y="380" width="400" height="4" rx="2" fill="url(#accentGrad)" filter="url(#glow)"/>
+
+  <!-- Main title -->
+  <text x="960" y="480" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="120" fill="#ffffff" letter-spacing="-2">
+    RLM
+  </text>
+
+  <!-- Subtitle -->
+  <text x="960" y="560" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="300" font-size="48" fill="#ffffff" opacity="0.9">
+    Recursive Language Model Framework
+  </text>
+
+  <!-- Phase indicator -->
+  <g transform="translate(960, 650)">
+    <rect x="-120" y="-30" width="240" height="60" rx="30" fill="#e94560" opacity="0.2"/>
+    <rect x="-120" y="-30" width="240" height="60" rx="30" fill="none" stroke="#e94560" stroke-width="2"/>
+    <text x="0" y="12" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="32" fill="#e94560">
+      Phase -1
+    </text>
+  </g>
+
+  <!-- Tagline -->
+  <text x="960" y="780" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#ffffff" opacity="0.6">
+    Executable Design Experiment
+  </text>
+
+  <!-- Bottom decorative nodes (representing DAG) -->
+  <g transform="translate(960, 920)" opacity="0.4">
+    <circle cx="-300" cy="0" r="12" fill="#4ade80"/>
+    <circle cx="-180" cy="0" r="12" fill="#4ade80"/>
+    <circle cx="-60" cy="0" r="12" fill="#ef4444"/>
+    <circle cx="60" cy="0" r="12" fill="#4ade80"/>
+    <circle cx="180" cy="0" r="12" fill="#4ade80"/>
+    <circle cx="300" cy="0" r="12" fill="#4ade80"/>
+    <line x1="-288" y1="0" x2="-192" y2="0" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+    <line x1="-168" y1="0" x2="-72" y2="0" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+    <line x1="-48" y1="0" x2="48" y2="0" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+    <line x1="72" y1="0" x2="168" y2="0" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+    <line x1="192" y1="0" x2="288" y2="0" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- Version/date -->
+  <text x="1880" y="1050" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#ffffff" opacity="0.3">
+    micro-rlm-lab-py | 2026
+  </text>
+</svg>
